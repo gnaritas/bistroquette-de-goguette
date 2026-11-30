@@ -1,0 +1,8 @@
+{
+  "name": "bistroquette-de-goguette",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bistroquette de Goguette — hidden wine bar, Santa Rosa CA. Static multi-page site + contact relay.",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=22" }
+}

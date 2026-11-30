@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /open
+Disallow: /pixel.gif
+
+Sitemap: https://bistroquette-de-goguette-demo.up.railway.app/sitemap.xml
