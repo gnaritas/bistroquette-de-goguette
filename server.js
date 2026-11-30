@@ -8,9 +8,10 @@ const path = require('path');
 const PUBLIC = path.join(__dirname, 'public');
 const PORT = process.env.PORT || 8080;
 const SITE = 'bistroquette-de-goguette';
-const TO = 'info' + '@' + 'goguettebread.com'; // bistro inbox: bakery answers, Bistroquette notes included
-const FROM = 'jarvis' + '@' + 'onsmalltalk.com';
-const REPLY_PREFIX = 'jarvis+goguette';
+const BRAND = 'Bistroquette de Goguette';
+const TO = process.env.MAIL_TO || ('jarvis+websites@' + 'onsmalltalk.com'); // demo stage: lane inbox; at delivery set MAIL_TO to the shop inbox
+const FROM = process.env.MAIL_FROM || ('jarvis+websites@' + 'onsmalltalk.com'); // Brevo-verified alias
+const OWNER_EMAIL = 'info@goguettebread.com'; // published on the owners' own contact page — printed on client-facing fallback copy only
 const PIXEL_GIF = fs.readFileSync(path.join(PUBLIC, 'pixel.gif')); // 1x1, file is truth
 
 const MIME = {
@@ -100,28 +101,24 @@ const server = http.createServer(async (req, res) => {
   if (req.method === 'POST' && u.pathname === '/contact') {
     return readBody(req, async (body) => {
       const f = parseForm(body);
-      const replyTo = f.email || f.contact || TO;
-      let replyPrefix = REPLY_PREFIX;
-      try {
-        const local = replyTo.split('@')[0].replace(/[^a-z0-9._-]/gi, '').slice(0, 24);
-        if (local) replyPrefix = REPLY_PREFIX + '+' + local;
-      } catch (e) {}
-      const subject = 'bistroquette: message from ' + (f.name || 'site visitor');
+      const replyTo = (f.email || f.contact || '').trim();
+      const subject = BRAND + ' — site contact form';
       const text = [
-        'From: ' + (f.name || 'unnamed') + ' <' + replyTo + '>',
-        'Reply-To: ' + replyTo,
+        'You got a contact-form note from your site:',
         '',
-        'Via: ' + SITE + ' contact form (demo host)',
+        'Name: ' + (f.name || 'unnamed'),
+        'Email or phone: ' + (replyTo || 'not given'),
         '',
+        'Message:',
         f.message || '(no message)',
         '',
         f.phone ? 'Phone: ' + f.phone : '',
-      ].join('\n');
+      ].filter(Boolean).join('\n');
       try {
         await sendViaBrevo({
-          sender: { name: 'Bistroquette Contact Form', address: FROM },
-          replyTo: { name: f.name || 'Visitor', address: replyTo },
-          to: [{ name: 'Bistroquette de Goguette', address: TO }],
+          sender: { name: BRAND, email: FROM },
+          ...(replyTo ? { replyTo: { name: f.name || 'Visitor', email: replyTo } } : {}),
+          to: [{ name: BRAND, email: TO }],
           subject,
           textContent: text,
           htmlContent: '<p><b>' + (f.name || 'unnamed') + '</b> &lt;' + replyTo + '&gt;</p><pre>' + (f.message || '') + '</pre>' + (f.phone ? '<p>Phone: ' + f.phone + '</p>' : ''),
@@ -132,7 +129,7 @@ const server = http.createServer(async (req, res) => {
       } catch (err) {
         console.log('MAILERR', err.message);
         res.writeHead(502, { 'Content-Type': 'text/html; charset=utf-8' });
-        res.end('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Message pending — Bistroquette de Goguette</title></head><body style="font-family:Georgia,serif;max-width:40em;margin:3em auto;padding:0 1em;line-height:1.6;color:#26231e;background:#f7f2e6"><p style="letter-spacing:.2em;text-transform:uppercase;color:#b28f52;font-size:.85em">Message pending</p><h1>Your message couldn\u2019t be delivered just now.</h1><p>Please try again, or email us directly at <a href="mailto:' + TO + '" style="color:#6f2b35">' + TO + '</a>.</p><p><a href="/contact" style="color:#6f2b35">Back to the contact form</a></p></body></html>');
+        res.end('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Message pending — Bistroquette de Goguette</title></head><body style="font-family:Georgia,serif;max-width:40em;margin:3em auto;padding:0 1em;line-height:1.6;color:#26231e;background:#f7f2e6"><p style="letter-spacing:.2em;text-transform:uppercase;color:#b28f52;font-size:.85em">Message pending</p><h1>Your message couldn\u2019t be delivered just now.</h1><p>Please try again, or email us directly at <a href="mailto:' + OWNER_EMAIL + '" style="color:#6f2b35">' + OWNER_EMAIL + '</a>.</p><p><a href="/contact" style="color:#6f2b35">Back to the contact form</a></p></body></html>');
       }
     });
   }
