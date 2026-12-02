@@ -86,6 +86,7 @@ async function sendViaBrevo(payload) {
 }
 
 const server = http.createServer(async (req, res) => {
+  res.setHeader('x-robots-tag', 'noindex, nofollow');
   const u = new URL(req.url, 'http://localhost');
   const sp = u.searchParams;
   // utm-tagged visits log a CLICK event; pixel opens log OPEN (token-joinable to pitch rows)
