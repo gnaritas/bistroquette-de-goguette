@@ -1,0 +1,55 @@
+{
+ "slug": "bistroquette-de-goguette",
+ "biz": "Bistroquette de Goguette",
+ "matched_name": "Goguette Bread",
+ "matched_addr": "59 Montgomery Dr, Santa Rosa, CA 95404",
+ "fid": "0x808447e27efa0a29:0x41eed65224ec521",
+ "source": "google-maps-listing",
+ "harvested": "2026-12-03T13:18:40-0800",
+ "count": 6,
+ "photos": [
+  {
+   "file": "photo-1.jpg",
+   "bytes": 302767,
+   "w": 900,
+   "h": 675,
+   "sha256": "0e969eb684db58f9"
+  },
+  {
+   "file": "photo-2.jpg",
+   "bytes": 75610,
+   "w": 900,
+   "h": 675,
+   "sha256": "fe37e235bcfdfdc0"
+  },
+  {
+   "file": "photo-3.jpg",
+   "bytes": 268002,
+   "w": 900,
+   "h": 675,
+   "sha256": "4cc1467633fdd220"
+  },
+  {
+   "file": "photo-4.jpg",
+   "bytes": 132168,
+   "w": 900,
+   "h": 675,
+   "sha256": "7a167782b408576c"
+  },
+  {
+   "file": "photo-5.jpg",
+   "bytes": 211467,
+   "w": 900,
+   "h": 675,
+   "sha256": "ecea43b4d90e27d4"
+  },
+  {
+   "file": "photo-6.jpg",
+   "bytes": 191081,
+   "w": 900,
+   "h": 675,
+   "sha256": "6ec45ca5c8dbb87a"
+  }
+ ],
+ "photos_available_on_listing": 10
+}
